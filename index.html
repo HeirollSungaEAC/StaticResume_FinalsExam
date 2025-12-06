@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heiroll Iane Sunga | Software Engineer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+         :root {
+            --primary-red: #b91c1c;
+            /* Professional Crimson */
+            --light-red: #fef2f2;
+            /* Very faint red for backgrounds */
+            --hover-red: #991b1b;
+            /* Darker red for interactions */
+            --text-dark: #1f2937;
+            /* Soft black */
+            --text-gray: #6b7280;
+            /* Muted gray */
+            --white: #ffffff;
+            --bg-color: #f3f4f6;
+            /* Light gray background */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        /* --- LAYOUT UTILITIES --- */
+        
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: #e5e7eb;
+        }
+        /* --- HEADER / HERO SECTION --- */
+        
+        header {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-top: 5px solid var(--primary-red);
+            margin-bottom: 30px;
+        }
+        
+        .profile-img-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--light-red);
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Placeholder image used - replace 'src' with your actual photo file */
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--primary-red);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            color: var(--text-gray);
+        }
+        
+        .contact-info i {
+            color: var(--primary-red);
+            margin-right: 5px;
+        }
+        /* --- SECTION 1: ABOUT YOURSELF --- */
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .info-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+            border-left: 3px solid var(--primary-red);
+        }
+        
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .info-card li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--text-gray);
+        }
+        /* --- SECTION 2: TECHNICAL SKILLS --- */
+        
+        .skills-container {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .skill-category {
+            margin-bottom: 20px;
+        }
+        
+        .skill-category h4 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            background-color: var(--light-red);
+            color: var(--primary-red);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(185, 28, 28, 0.1);
+        }
+        /* --- SECTION 3: PROJECTS --- */
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .project-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .tech-stack-mini {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            font-style: italic;
+        }
+        /* --- SECTION 4: EDUCATION --- */
+        
+        .education-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .edu-details h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        
+        .edu-date {
+            background: var(--primary-red);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        /* RESPONSIVE */
+        
+        @media (max-width: 768px) {
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .education-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="profile-img-container">
+                <img src="https://scontent.fmnl30-3.fna.fbcdn.net/v/t39.30808-6/373691413_6298610160268583_3301479045834671916_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeGsrqYSlWGk0Nrs_iUPQh_UQ8bBJkTJhX9DxsEmRMmFf55a4ftjEmuPAcOD74H9Hx0-62pZ8LiT5ku9eRNfO68s&_nc_ohc=2jGlXBHMkhoQ7kNvwFslYeM&_nc_oc=AdlGaxoxil4IwIW4lBeJRgqWRXTWPROCUt-n2GxdFVLUxvhmVH4blUIYxnGAhQq57lg&_nc_zt=23&_nc_ht=scontent.fmnl30-3.fna&_nc_gid=T8lctQj1kDF4EHDPeldtww&oh=00_AfkjB9XFxpaFpCCNdu8Q06aE5hVUeKc30UEaba95s7BAhQ&oe=693A11E3"
+                    alt="Heiroll Iane Sunga" class="profile-img">
+            </div>
+            <h1>Heiroll Iane Sunga</h1>
+            <p class="subtitle">Software Engineer & Frontend Developer</p>
+
+            <div class="contact-info">
+                <span><i class="fas fa-envelope"></i> heirollsunga24@gmail.com</span>
+                <span><i class="fas fa-phone"></i> 0997 977 5045</span>
+                <span><i class="fas fa-map-marker-alt"></i> General Trias, Cavite</span>
+            </div>
+        </header>
+
+        <h2 class="section-title"><i class="fas fa-user-circle"></i> About Me</h2>
+        <div class="about-grid">
+            <div class="info-card">
+                <h3><i class="fas fa-fingerprint"></i> The Basics</h3>
+                <p>I am a 4th-year Computer Science student passionate about self-learning and finding creative solutions. I pride myself on being a fast learner, especially with new frameworks.</p>
+            </div>
+
+            <div class="info-card">
+                <h3><i class="fas fa-bolt"></i> Strengths</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> <strong>Leadership:</strong> Experienced group leader in academic projects.</li>
+                    <li><i class="fas fa-check"></i> <strong>Adaptability:</strong> Comfortable working independently or in teams.</li>
+                    <li><i class="fas fa-check"></i> <strong>Time Management:</strong> Consistently completes work ahead of deadlines.</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3><i class="fas fa-rocket"></i> Ambitions & Interests</h3>
+                <ul>
+                    <li><strong>Motto:</strong> "Code implies logic, but development implies creativity."</li>
+                    <li><strong>Goal:</strong> To architect a large-scale SaaS application.</li>
+                    <li><strong>Interest:</strong> Exploring AI automation tools like Claude & Gemini.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="fas fa-code"></i> Technical Arsenal</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h4>Languages & Backend</h4>
+                <div class="tags">
+                    <span class="tag">Java (OOP)</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">PHP</span>
+                    <span class="tag">SQL</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>Web & Frontend</h4>
+                <div class="tags">
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>Tools & Infrastructure</h4>
+                <div class="tags">
+                    <span class="tag">Git / GitHub</span>
+                    <span class="tag">VS Code</span>
+                    <span class="tag">XAMPP</span>
+                    <span class="tag">Android Studio</span>
+                    <span class="tag">Cisco Packet Tracer</span>
+                    <span class="tag">Notion</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="fas fa-laptop-code"></i> Key Projects</h2>
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-title">Mgenius LMS (Internship Project)</span>
+                    <span class="tech-stack-mini">HTML, CSS, JS, PHP, Git</span>
+                </div>
+                <p>Developed during my internship at Microgenesis Business Systems. Improved web responsiveness and fixed UI/UX issues for the Learning Management System. Collaborated with QA and backend teams for debugging and staging tickets.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-title">Full-Stack Web Development Coursework</span>
+                    <span class="tech-stack-mini">HTML, CSS, JavaScript, PHP</span>
+                </div>
+                <p>Created sample websites and front-end UIs as part of academic requirements at Emilio Aguinaldo College. Focused on clean code structure and user-friendly interfaces.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-title">Android Apps & Network Simulation</span>
+                    <span class="tech-stack-mini">Java, XML, Android Studio, Cisco Packet Tracer</span>
+                </div>
+                <p>Built basic Android applications using Java and XML. Additionally, designed and simulated network configurations using Cisco Packet Tracer to understand network topology and security.</p>
+            </div>
+
+        </div>
+
+        <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+        <div class="education-card">
+            <div class="edu-details">
+                <h3>Bachelor of Science in Computer Science</h3>
+                <p>Emilio Aguinaldo College - Dasmariñas, Cavite</p>
+                <p style="font-size: 0.9rem; color: var(--text-gray); margin-top: 5px;">Currently in 4th Year</p>
+            </div>
+            <div class="edu-date">
+                Graduating June 2026
+            </div>
+        </div>
+
+        <br><br>
+        <p style="text-align: center; color: var(--text-gray); font-size: 0.8rem;">&copy; 2025 Heiroll Iane Sunga.</p>
+    </div>
+
+</body>
+
+</html>
